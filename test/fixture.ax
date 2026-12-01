@@ -3,7 +3,7 @@ module demo.fixture
 use std.collections.List
 use std.text.as_str
 
-# AX0260 in a comment, and a `tick`
+// AX0260 in a comment, and a `tick`
 type Row = Array<Float, 64>
 type Grid = Mesh<block: 8 @ OnChip>
 

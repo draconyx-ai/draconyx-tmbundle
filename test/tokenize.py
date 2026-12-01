@@ -229,7 +229,7 @@ def main(argv):
                 print("%s: scope still open at the end: %s" % (path, final[1:]))
                 bad += 1
             for l in lines:
-                if "invalid" in l:
+                if "invalid" in l.rsplit(" | ", 1)[-1]:
                     print("%s: %s" % (path, l))
                     bad += 1
     if mode == "check":

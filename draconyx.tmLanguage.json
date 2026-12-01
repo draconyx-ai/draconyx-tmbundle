@@ -39,8 +39,8 @@
     },
 
     "comment": {
-      "name": "comment.line.number-sign.draconyx",
-      "match": "#.*$",
+      "name": "comment.line.double-slash.draconyx",
+      "match": "(?://|#).*$",
       "captures": {
         "0": {
           "patterns": [

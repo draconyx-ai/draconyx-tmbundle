@@ -8,9 +8,9 @@ use                            | keyword.control.import.draconyx
 std.text                       | entity.name.namespace.draconyx
 .                              | punctuation.accessor.draconyx
 as_str                         | entity.name.function.draconyx
-#                              | comment.line.number-sign.draconyx
-AX0260                         | comment.line.number-sign.draconyx constant.other.diagnostic-code.draconyx
- in a comment, and a `tick`    | comment.line.number-sign.draconyx
+//                             | comment.line.double-slash.draconyx
+AX0260                         | comment.line.double-slash.draconyx constant.other.diagnostic-code.draconyx
+ in a comment, and a `tick`    | comment.line.double-slash.draconyx
 type                           | storage.type.draconyx
 Row                            | entity.name.type.draconyx
 =                              | keyword.operator.assignment.draconyx
