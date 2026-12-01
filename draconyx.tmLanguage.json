@@ -1,0 +1,391 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Draconyx",
+  "scopeName": "source.draconyx",
+  "fileTypes": ["ax"],
+  "patterns": [{ "include": "#expression" }],
+  "repository": {
+    "expression": {
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#doc" },
+        { "include": "#string" },
+        { "include": "#char" },
+        { "include": "#quoted-terminal" },
+        { "include": "#module-decl" },
+        { "include": "#use-decl" },
+        { "include": "#type-decl" },
+        { "include": "#alias-decl" },
+        { "include": "#law-decl" },
+        { "include": "#annotation" },
+        { "include": "#number" },
+        { "include": "#keyword" },
+        { "include": "#constant" },
+        { "include": "#parens" },
+        { "include": "#braces" },
+        { "include": "#brackets" },
+        { "include": "#function-value" },
+        { "include": "#signature-line" },
+        { "include": "#field-line" },
+        { "include": "#top-level-definition" },
+        { "include": "#call" },
+        { "include": "#member" },
+        { "include": "#type-variable" },
+        { "include": "#type" },
+        { "include": "#operator" },
+        { "include": "#punctuation" },
+        { "include": "#variable" }
+      ]
+    },
+
+    "comment": {
+      "name": "comment.line.number-sign.draconyx",
+      "match": "#.*$",
+      "captures": {
+        "0": {
+          "patterns": [
+            {
+              "name": "constant.other.diagnostic-code.draconyx",
+              "match": "\\bAX[0-9]{4}\\b"
+            }
+          ]
+        }
+      }
+    },
+
+    "doc": {
+      "name": "comment.block.documentation.draconyx",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.draconyx" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.comment.end.draconyx" } },
+      "patterns": [
+        {
+          "name": "markup.inline.raw.draconyx",
+          "match": "`[^`\\n]*`"
+        }
+      ]
+    },
+
+    "string": {
+      "name": "string.quoted.double.draconyx",
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.draconyx" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.string.end.draconyx" } },
+      "patterns": [
+        {
+          "name": "constant.character.escape.draconyx",
+          "match": "\\\\(?:u\\{[0-9a-fA-F]+\\}|[\"'\\\\ntr0])|\\{\\{|\\}\\}"
+        },
+        { "include": "#interpolation" },
+        {
+          "name": "invalid.illegal.escape.draconyx",
+          "match": "\\\\."
+        }
+      ]
+    },
+
+    "interpolation": {
+      "name": "meta.interpolation.draconyx",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.draconyx" } },
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.draconyx" } },
+      "contentName": "source.draconyx.embedded",
+      "patterns": [{ "include": "#expression" }]
+    },
+
+    "char": {
+      "name": "constant.character.draconyx",
+      "match": "'(?:[^'\\\\\\n]|\\\\[\"'\\\\ntr0]|\\\\u\\{[0-9a-fA-F]+\\})'"
+    },
+
+    "quoted-terminal": {
+      "name": "string.quoted.single.draconyx",
+      "match": "'[^'\\n][^'\\n]+'"
+    },
+
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.draconyx",
+          "match": "\\b0x[0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.draconyx",
+          "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?\\b|\\b[0-9][0-9_]*[eE][+-]?[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.draconyx",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+
+    "annotation": {
+      "name": "storage.type.annotation.draconyx",
+      "match": "@[a-z_][A-Za-z0-9_]*\\b"
+    },
+
+    "module-decl": {
+      "match": "(?<![.\\w])(module)\\s+([a-z_][A-Za-z0-9_]*(?:\\.[a-z_][A-Za-z0-9_]*)*)",
+      "captures": {
+        "1": { "name": "keyword.other.module.draconyx" },
+        "2": { "name": "entity.name.namespace.draconyx" }
+      }
+    },
+
+    "use-decl": {
+      "match": "(?<![.\\w])(use)\\s+([a-z_][A-Za-z0-9_]*(?:\\.[a-z_][A-Za-z0-9_]*)*)(\\.)([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.import.draconyx" },
+        "2": { "name": "entity.name.namespace.draconyx" },
+        "3": { "name": "punctuation.accessor.draconyx" },
+        "4": {
+          "patterns": [
+            { "match": "^[A-Z].*$", "name": "entity.name.type.draconyx" },
+            { "match": "^.*$", "name": "entity.name.function.draconyx" }
+          ]
+        }
+      }
+    },
+
+    "type-decl": {
+      "match": "(?<![.\\w])(struct|enum|abstraction|actor|service|supervisor|conformance|extension)\\s+([A-Z][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.draconyx" },
+        "2": { "name": "entity.name.type.draconyx" }
+      }
+    },
+
+    "alias-decl": {
+      "match": "(?<![.\\w])(type)\\s+([A-Z][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.draconyx" },
+        "2": { "name": "entity.name.type.draconyx" }
+      }
+    },
+
+    "law-decl": {
+      "match": "(?<![.\\w])(law|example|proof)\\s+([a-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.draconyx" },
+        "2": { "name": "entity.name.function.draconyx" }
+      }
+    },
+
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.draconyx",
+          "match": "(?<![.\\w])(?:if|elif|else|for|while|loop|match|when|otherwise|break|continue|return|yield|with)\\b"
+        },
+        {
+          "name": "keyword.control.outcome.draconyx",
+          "match": "(?<![.\\w])(?:ok|fail|pass)\\b(?!\\s*\\()"
+        },
+        {
+          "name": "keyword.operator.word.draconyx",
+          "match": "(?<![.\\w])(?:and|or|not|in|as)\\b(?!\\s*\\()"
+        },
+        {
+          "name": "storage.modifier.draconyx",
+          "match": "(?<![.\\w])(?:take|borrow|watch|share|super|local|const|clone|derived|trust|global|nursery)\\b"
+        },
+        {
+          "name": "keyword.other.draconyx",
+          "match": "(?<![.\\w])(?:any|comptime|concept|extend|export|extern|induction|infix|mixfix|postfix|prefix|precedence|provide|pure|require|syntax|where|use|module)\\b(?!\\s*\\()"
+        }
+      ]
+    },
+
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.draconyx",
+          "match": "(?<![.\\w])(?:true|false)\\b"
+        },
+        {
+          "name": "constant.language.draconyx",
+          "match": "(?<![.\\w])(?:none|unit)\\b(?!\\s*\\()"
+        },
+        {
+          "name": "variable.language.self.draconyx",
+          "match": "\\bSelf\\b"
+        }
+      ]
+    },
+
+    "parens": {
+      "name": "meta.parens.draconyx",
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": { "0": { "name": "punctuation.section.parens.begin.draconyx" } },
+      "endCaptures": { "0": { "name": "punctuation.section.parens.end.draconyx" } },
+      "patterns": [
+        {
+          "match": "(?<![.\\w])([a-z_][A-Za-z0-9_]*)(\\?)?\\s*(:)(?!:)",
+          "captures": {
+            "1": { "name": "variable.parameter.draconyx" },
+            "2": { "name": "punctuation.separator.absence.draconyx" },
+            "3": { "name": "punctuation.separator.type.draconyx" }
+          }
+        },
+        {
+          "match": "(?<![.\\w])(?!(?:and|or|not|in|as|if|else|elif|match|when|take|borrow|watch|share|super|clone|ok|fail|none|pass)\\b)([a-z_][A-Za-z0-9_]*)\\s*(=)(?![=>])",
+          "captures": {
+            "1": { "name": "variable.parameter.named.draconyx" },
+            "2": { "name": "keyword.operator.assignment.draconyx" }
+          }
+        },
+        { "include": "#expression" }
+      ]
+    },
+
+    "braces": {
+      "name": "meta.braces.draconyx",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.braces.begin.draconyx" } },
+      "endCaptures": { "0": { "name": "punctuation.section.braces.end.draconyx" } },
+      "patterns": [{ "include": "#expression" }]
+    },
+
+    "brackets": {
+      "name": "meta.brackets.draconyx",
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": { "0": { "name": "punctuation.section.brackets.begin.draconyx" } },
+      "endCaptures": { "0": { "name": "punctuation.section.brackets.end.draconyx" } },
+      "patterns": [{ "include": "#expression" }]
+    },
+
+    "function-value": {
+      "match": "(?<![\\w)\\]&])(&)([a-z_][A-Za-z0-9_]*(?:\\.[a-z_][A-Za-z0-9_]*)*)",
+      "captures": {
+        "1": { "name": "keyword.operator.function-value.draconyx" },
+        "2": { "name": "entity.name.function.draconyx" }
+      }
+    },
+
+    "signature-line": {
+      "comment": "An indented operation signature, as in an abstraction body: name(...) -> Type.",
+      "match": "^\\s+([a-z_][A-Za-z0-9_]*)(\\?)?(?=\\((?:[^()]|\\([^()]*\\))*\\)\\s*(?:->|$))",
+      "captures": {
+        "1": { "name": "entity.name.function.draconyx" },
+        "2": { "name": "punctuation.separator.absence.draconyx" }
+      }
+    },
+
+    "field-line": {
+      "comment": "An indented name: Type line (a struct field or a typed local).",
+      "match": "^\\s+(?!(?:else|loop|otherwise)\\s*:)([a-z_][A-Za-z0-9_]*)(\\?)?(?=\\s*:(?!:))",
+      "captures": {
+        "1": { "name": "variable.other.member.draconyx" },
+        "2": { "name": "punctuation.separator.absence.draconyx" }
+      }
+    },
+
+    "top-level-definition": {
+      "match": "^([a-z_][A-Za-z0-9_]*)(\\?)?(?=\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.draconyx" },
+        "2": { "name": "punctuation.separator.absence.draconyx" }
+      }
+    },
+
+    "call": {
+      "match": "(?<![.\\w])([a-z_][A-Za-z0-9_]*)(\\?)?(?=\\()",
+      "captures": {
+        "1": { "name": "support.function.draconyx" },
+        "2": { "name": "punctuation.separator.absence.draconyx" }
+      }
+    },
+
+    "member": {
+      "patterns": [
+        {
+          "match": "(?<=\\.)([a-z_][A-Za-z0-9_]*)(\\?)?(?=\\()",
+          "captures": {
+            "1": { "name": "support.function.method.draconyx" },
+            "2": { "name": "punctuation.separator.absence.draconyx" }
+          }
+        },
+        {
+          "name": "variable.other.property.draconyx",
+          "match": "(?<=\\.)[a-z_][A-Za-z0-9_]*(?:\\?)?"
+        }
+      ]
+    },
+
+    "type-variable": {
+      "name": "entity.name.type.parameter.draconyx",
+      "match": "\\b[A-Z]\\b"
+    },
+
+    "type": {
+      "name": "entity.name.type.draconyx",
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+    },
+
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.pipe.draconyx",
+          "match": "\\|>|<\\|"
+        },
+        {
+          "name": "keyword.operator.absence.draconyx",
+          "match": "\\?\\?"
+        },
+        {
+          "name": "keyword.operator.arrow.draconyx",
+          "match": "==>|->|=>"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.draconyx",
+          "match": "(?:\\+|-|\\*|/|%)="
+        },
+        {
+          "name": "keyword.operator.range.draconyx",
+          "match": "\\.\\.\\.|\\.\\.=|\\.\\."
+        },
+        {
+          "name": "keyword.operator.comparison.draconyx",
+          "match": "==|!=|<=|>=|~=|<|>"
+        },
+        {
+          "name": "keyword.operator.pass-up.draconyx",
+          "match": "\\^"
+        },
+        {
+          "name": "keyword.operator.arithmetic.draconyx",
+          "match": "\\+\\+|<<|>>|\\+|-|\\*|/|%|&|\\|"
+        },
+        {
+          "name": "keyword.operator.assignment.draconyx",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.other.draconyx",
+          "match": "[?@$!]"
+        }
+      ]
+    },
+
+    "punctuation": {
+      "patterns": [
+        { "name": "punctuation.separator.comma.draconyx", "match": "," },
+        { "name": "punctuation.separator.colon.draconyx", "match": ":" },
+        { "name": "punctuation.terminator.statement.draconyx", "match": ";" },
+        { "name": "punctuation.accessor.draconyx", "match": "\\." }
+      ]
+    },
+
+    "variable": {
+      "name": "variable.other.draconyx",
+      "match": "\\b[a-z_][A-Za-z0-9_]*\\b"
+    }
+  }
+}

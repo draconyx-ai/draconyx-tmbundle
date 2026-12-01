@@ -1,0 +1,52 @@
+module demo.fixture
+
+use std.collections.List
+use std.text.as_str
+
+# AX0260 in a comment, and a `tick`
+type Row = Array<Float, 64>
+type Grid = Mesh<block: 8 @ OnChip>
+
+@export
+struct Point:
+    """A point; `x` and `y` are its coordinates."""
+    x: Int
+    y?: Int
+
+abstraction Shape:
+    """Things with an area."""
+    area(shape: Self) -> Float
+        """The area of `shape`."""
+    law positive(s: Self): area(shape = s) >= 0.0
+
+first?(items: List<T>) -> T where T: Shape:
+    """The first item, or none."""
+    for item in items:
+        if item.area() > 1.5e3 and not (item.area() == 0x1F):
+            return item
+        elif item.ok:
+            pass
+        else:
+            break
+    none
+
+main(take system: System) -> None:
+    """Prints a few things."""
+    provide Console = system.console
+    total = 0
+    loop:
+        total += 1 * 2 % 3
+        if total >= 10:
+            break
+    ch = 'x'
+    nl = '\n'
+    bits = a & b | c ^ d << 2
+    mapped = map(items, &len_bytes)
+    piped = items |> map(&len_bytes)
+    n = lookup?(key = "k") ?? 0
+    for i in 1..=n:
+        Console.print("{i}: {{literal}} {"inner {i}"} \u{1F600} \q")
+    match pick(n):
+        ok value   -> value
+        fail error -> fail from(error)
+        none       -> 0

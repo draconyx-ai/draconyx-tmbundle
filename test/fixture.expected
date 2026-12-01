@@ -1,0 +1,281 @@
+module                         | keyword.other.module.draconyx
+demo.fixture                   | entity.name.namespace.draconyx
+use                            | keyword.control.import.draconyx
+std.collections                | entity.name.namespace.draconyx
+.                              | punctuation.accessor.draconyx
+List                           | entity.name.type.draconyx
+use                            | keyword.control.import.draconyx
+std.text                       | entity.name.namespace.draconyx
+.                              | punctuation.accessor.draconyx
+as_str                         | entity.name.function.draconyx
+#                              | comment.line.number-sign.draconyx
+AX0260                         | comment.line.number-sign.draconyx constant.other.diagnostic-code.draconyx
+ in a comment, and a `tick`    | comment.line.number-sign.draconyx
+type                           | storage.type.draconyx
+Row                            | entity.name.type.draconyx
+=                              | keyword.operator.assignment.draconyx
+Array                          | entity.name.type.draconyx
+<                              | keyword.operator.comparison.draconyx
+Float                          | entity.name.type.draconyx
+,                              | punctuation.separator.comma.draconyx
+64                             | constant.numeric.integer.draconyx
+>                              | keyword.operator.comparison.draconyx
+type                           | storage.type.draconyx
+Grid                           | entity.name.type.draconyx
+=                              | keyword.operator.assignment.draconyx
+Mesh                           | entity.name.type.draconyx
+<                              | keyword.operator.comparison.draconyx
+block                          | variable.other.draconyx
+:                              | punctuation.separator.colon.draconyx
+8                              | constant.numeric.integer.draconyx
+@                              | keyword.operator.other.draconyx
+OnChip                         | entity.name.type.draconyx
+>                              | keyword.operator.comparison.draconyx
+@export                        | storage.type.annotation.draconyx
+struct                         | storage.type.draconyx
+Point                          | entity.name.type.draconyx
+:                              | punctuation.separator.colon.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.begin.draconyx
+A point;                       | comment.block.documentation.draconyx
+`x`                            | comment.block.documentation.draconyx markup.inline.raw.draconyx
+ and                           | comment.block.documentation.draconyx
+`y`                            | comment.block.documentation.draconyx markup.inline.raw.draconyx
+ are its coordinates.          | comment.block.documentation.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.end.draconyx
+x                              | variable.other.member.draconyx
+:                              | punctuation.separator.colon.draconyx
+Int                            | entity.name.type.draconyx
+y                              | variable.other.member.draconyx
+?                              | punctuation.separator.absence.draconyx
+:                              | punctuation.separator.colon.draconyx
+Int                            | entity.name.type.draconyx
+abstraction                    | storage.type.draconyx
+Shape                          | entity.name.type.draconyx
+:                              | punctuation.separator.colon.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.begin.draconyx
+Things with an area.           | comment.block.documentation.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.end.draconyx
+area                           | entity.name.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+shape                          | meta.parens.draconyx variable.parameter.draconyx
+:                              | meta.parens.draconyx punctuation.separator.type.draconyx
+Self                           | meta.parens.draconyx variable.language.self.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+->                             | keyword.operator.arrow.draconyx
+Float                          | entity.name.type.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.begin.draconyx
+The area of                    | comment.block.documentation.draconyx
+`shape`                        | comment.block.documentation.draconyx markup.inline.raw.draconyx
+.                              | comment.block.documentation.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.end.draconyx
+law                            | storage.type.draconyx
+positive                       | entity.name.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+s                              | meta.parens.draconyx variable.parameter.draconyx
+:                              | meta.parens.draconyx punctuation.separator.type.draconyx
+Self                           | meta.parens.draconyx variable.language.self.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+:                              | punctuation.separator.colon.draconyx
+area                           | support.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+shape                          | meta.parens.draconyx variable.parameter.named.draconyx
+=                              | meta.parens.draconyx keyword.operator.assignment.draconyx
+s                              | meta.parens.draconyx variable.other.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+>=                             | keyword.operator.comparison.draconyx
+0.0                            | constant.numeric.float.draconyx
+first                          | entity.name.function.draconyx
+?                              | punctuation.separator.absence.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+items                          | meta.parens.draconyx variable.parameter.draconyx
+:                              | meta.parens.draconyx punctuation.separator.type.draconyx
+List                           | meta.parens.draconyx entity.name.type.draconyx
+<                              | meta.parens.draconyx keyword.operator.comparison.draconyx
+T                              | meta.parens.draconyx entity.name.type.parameter.draconyx
+>                              | meta.parens.draconyx keyword.operator.comparison.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+->                             | keyword.operator.arrow.draconyx
+T                              | entity.name.type.parameter.draconyx
+where                          | keyword.other.draconyx
+T                              | entity.name.type.parameter.draconyx
+:                              | punctuation.separator.colon.draconyx
+Shape                          | entity.name.type.draconyx
+:                              | punctuation.separator.colon.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.begin.draconyx
+The first item, or none.       | comment.block.documentation.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.end.draconyx
+for                            | keyword.control.draconyx
+item                           | variable.other.draconyx
+in                             | keyword.operator.word.draconyx
+items                          | variable.other.draconyx
+:                              | punctuation.separator.colon.draconyx
+if                             | keyword.control.draconyx
+item                           | variable.other.draconyx
+.                              | punctuation.accessor.draconyx
+area                           | support.function.method.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+>                              | keyword.operator.comparison.draconyx
+1.5e3                          | constant.numeric.float.draconyx
+and                            | keyword.operator.word.draconyx
+not                            | variable.other.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+item                           | meta.parens.draconyx variable.other.draconyx
+.                              | meta.parens.draconyx punctuation.accessor.draconyx
+area                           | meta.parens.draconyx support.function.method.draconyx
+(                              | meta.parens.draconyx meta.parens.draconyx punctuation.section.parens.begin.draconyx
+)                              | meta.parens.draconyx meta.parens.draconyx punctuation.section.parens.end.draconyx
+==                             | meta.parens.draconyx keyword.operator.comparison.draconyx
+0x1F                           | meta.parens.draconyx constant.numeric.hex.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+:                              | punctuation.separator.colon.draconyx
+return                         | keyword.control.draconyx
+item                           | variable.other.draconyx
+elif                           | keyword.control.draconyx
+item                           | variable.other.draconyx
+.                              | punctuation.accessor.draconyx
+ok                             | variable.other.property.draconyx
+:                              | punctuation.separator.colon.draconyx
+pass                           | keyword.control.outcome.draconyx
+else                           | keyword.control.draconyx
+:                              | punctuation.separator.colon.draconyx
+break                          | keyword.control.draconyx
+none                           | constant.language.draconyx
+main                           | entity.name.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+take                           | meta.parens.draconyx storage.modifier.draconyx
+system                         | meta.parens.draconyx variable.parameter.draconyx
+:                              | meta.parens.draconyx punctuation.separator.type.draconyx
+System                         | meta.parens.draconyx entity.name.type.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+->                             | keyword.operator.arrow.draconyx
+None                           | entity.name.type.draconyx
+:                              | punctuation.separator.colon.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.begin.draconyx
+Prints a few things.           | comment.block.documentation.draconyx
+"""                            | comment.block.documentation.draconyx punctuation.definition.comment.end.draconyx
+provide                        | keyword.other.draconyx
+Console                        | entity.name.type.draconyx
+=                              | keyword.operator.assignment.draconyx
+system                         | variable.other.draconyx
+.                              | punctuation.accessor.draconyx
+console                        | variable.other.property.draconyx
+total                          | variable.other.draconyx
+=                              | keyword.operator.assignment.draconyx
+0                              | constant.numeric.integer.draconyx
+loop                           | keyword.control.draconyx
+:                              | punctuation.separator.colon.draconyx
+total                          | variable.other.draconyx
++=                             | keyword.operator.assignment.compound.draconyx
+1                              | constant.numeric.integer.draconyx
+*                              | keyword.operator.arithmetic.draconyx
+2                              | constant.numeric.integer.draconyx
+%                              | keyword.operator.arithmetic.draconyx
+3                              | constant.numeric.integer.draconyx
+if                             | keyword.control.draconyx
+total                          | variable.other.draconyx
+>=                             | keyword.operator.comparison.draconyx
+10                             | constant.numeric.integer.draconyx
+:                              | punctuation.separator.colon.draconyx
+break                          | keyword.control.draconyx
+ch                             | variable.other.draconyx
+=                              | keyword.operator.assignment.draconyx
+'x'                            | constant.character.draconyx
+nl                             | variable.other.draconyx
+=                              | keyword.operator.assignment.draconyx
+'\n'                           | constant.character.draconyx
+bits                           | variable.other.draconyx
+=                              | keyword.operator.assignment.draconyx
+a                              | variable.other.draconyx
+&                              | keyword.operator.arithmetic.draconyx
+b                              | variable.other.draconyx
+|                              | keyword.operator.arithmetic.draconyx
+c                              | variable.other.draconyx
+^                              | keyword.operator.pass-up.draconyx
+d                              | variable.other.draconyx
+<                              | keyword.operator.comparison.draconyx
+<                              | keyword.operator.comparison.draconyx
+2                              | constant.numeric.integer.draconyx
+mapped                         | variable.other.draconyx
+=                              | keyword.operator.assignment.draconyx
+map                            | support.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+items                          | meta.parens.draconyx variable.other.draconyx
+,                              | meta.parens.draconyx punctuation.separator.comma.draconyx
+&                              | meta.parens.draconyx keyword.operator.function-value.draconyx
+len_bytes                      | meta.parens.draconyx entity.name.function.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+piped                          | variable.other.draconyx
+=                              | keyword.operator.assignment.draconyx
+items                          | variable.other.draconyx
+|>                             | keyword.operator.pipe.draconyx
+map                            | support.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+&                              | meta.parens.draconyx keyword.operator.function-value.draconyx
+len_bytes                      | meta.parens.draconyx entity.name.function.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+n                              | variable.other.draconyx
+=                              | keyword.operator.assignment.draconyx
+lookup                         | support.function.draconyx
+?                              | punctuation.separator.absence.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+key                            | meta.parens.draconyx variable.parameter.named.draconyx
+=                              | meta.parens.draconyx keyword.operator.assignment.draconyx
+"                              | meta.parens.draconyx string.quoted.double.draconyx punctuation.definition.string.begin.draconyx
+k                              | meta.parens.draconyx string.quoted.double.draconyx
+"                              | meta.parens.draconyx string.quoted.double.draconyx punctuation.definition.string.end.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+??                             | keyword.operator.absence.draconyx
+0                              | constant.numeric.integer.draconyx
+for                            | keyword.control.draconyx
+i                              | variable.other.draconyx
+in                             | keyword.operator.word.draconyx
+1                              | constant.numeric.integer.draconyx
+..=                            | keyword.operator.range.draconyx
+n                              | variable.other.draconyx
+:                              | punctuation.separator.colon.draconyx
+Console                        | entity.name.type.draconyx
+.                              | punctuation.accessor.draconyx
+print                          | support.function.method.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+"                              | meta.parens.draconyx string.quoted.double.draconyx punctuation.definition.string.begin.draconyx
+{                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx punctuation.section.interpolation.begin.draconyx
+i                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded variable.other.draconyx
+}                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx punctuation.section.interpolation.end.draconyx
+:                              | meta.parens.draconyx string.quoted.double.draconyx
+{{                             | meta.parens.draconyx string.quoted.double.draconyx constant.character.escape.draconyx
+literal                        | meta.parens.draconyx string.quoted.double.draconyx
+}}                             | meta.parens.draconyx string.quoted.double.draconyx constant.character.escape.draconyx
+{                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx punctuation.section.interpolation.begin.draconyx
+"                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded string.quoted.double.draconyx punctuation.definition.string.begin.draconyx
+inner                          | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded string.quoted.double.draconyx
+{                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded string.quoted.double.draconyx meta.interpolation.draconyx punctuation.section.interpolation.begin.draconyx
+i                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded variable.other.draconyx
+}                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded string.quoted.double.draconyx meta.interpolation.draconyx punctuation.section.interpolation.end.draconyx
+"                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx source.draconyx.embedded string.quoted.double.draconyx punctuation.definition.string.end.draconyx
+}                              | meta.parens.draconyx string.quoted.double.draconyx meta.interpolation.draconyx punctuation.section.interpolation.end.draconyx
+\u{1F600}                      | meta.parens.draconyx string.quoted.double.draconyx constant.character.escape.draconyx
+\q                             | meta.parens.draconyx string.quoted.double.draconyx invalid.illegal.escape.draconyx
+"                              | meta.parens.draconyx string.quoted.double.draconyx punctuation.definition.string.end.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+match                          | keyword.control.draconyx
+pick                           | support.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+n                              | meta.parens.draconyx variable.other.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+:                              | punctuation.separator.colon.draconyx
+ok                             | keyword.control.outcome.draconyx
+value                          | variable.other.draconyx
+->                             | keyword.operator.arrow.draconyx
+value                          | variable.other.draconyx
+fail                           | keyword.control.outcome.draconyx
+error                          | variable.other.draconyx
+->                             | keyword.operator.arrow.draconyx
+fail                           | keyword.control.outcome.draconyx
+from                           | support.function.draconyx
+(                              | meta.parens.draconyx punctuation.section.parens.begin.draconyx
+error                          | meta.parens.draconyx variable.other.draconyx
+)                              | meta.parens.draconyx punctuation.section.parens.end.draconyx
+none                           | constant.language.draconyx
+->                             | keyword.operator.arrow.draconyx
+0                              | constant.numeric.integer.draconyx
